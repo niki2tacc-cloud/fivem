@@ -74,7 +74,6 @@ jobs:
           New-Item -ItemType Directory -Force "$L\citizen" | Out-Null
           Copy-Item -Force -Recurse data\shared\*   "$L\" -ErrorAction SilentlyContinue
           Copy-Item -Force -Recurse data\client\*   "$L\" -ErrorAction SilentlyContinue
-          Copy-Item -Force -Recurse data\launcher\* "$L\" -ErrorAction SilentlyContinue
           $cef = Get-ChildItem vendor -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'cef*' } | Select-Object -First 1
           if ($cef) {
             Write-Host "CEF at $($cef.FullName)"
